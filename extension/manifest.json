@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "SC Bug Filler",
+  "version": "0.2.5",
+  "description": "Fills in the Star Citizen Issue Council report form from the report saved by the SC Bug Overlay. Never submits for you.",
+  "host_permissions": [
+    "http://127.0.0.1:47213/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://issue-council.robertsspaceindustries.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

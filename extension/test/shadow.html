@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>Shadow DOM test</title>
+<h3>Mock form inside shadow DOM</h3>
+<report-form></report-form>
+<script>
+ class ReportForm extends HTMLElement {
+   connectedCallback() {
+     const root = this.attachShadow({ mode: 'open' });
+     root.innerHTML = `
+       <div><label for="t">Title</label><input id="t"></div>
+       <div><label for="d">Description</label><textarea id="d"></textarea></div>
+       <div><label for="b">Game build version</label><input id="b"></div>
+       <div><label for="s">Steps to reproduce</label><textarea id="s"></textarea></div>
+       <input type="file" id="fi" multiple accept="image/*,video/*">
+       <button id="go" type="button">Submit</button>`;
+     root.getElementById('go').addEventListener('click', () => { window.submitted = true; });
+   }
+ }
+ customElements.define('report-form', ReportForm);
+</script>

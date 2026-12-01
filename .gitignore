@@ -1,0 +1,9 @@
+node_modules/
+dist/
+release-assets/
+*.log
+.env
+.env.*
+settings.json
+position.json
+SC Bug Reports/

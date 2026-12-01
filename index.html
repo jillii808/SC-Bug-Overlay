@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bug Report</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="collapsed">
+
+<button class="fab" id="fab" title="Report a bug (F6)" aria-label="Report a bug">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9 H16 V15 C16 18 14 20 12 20 C10 20 8 18 8 15 Z"/><path d="M9 9 V7 A3 3 0 0 1 15 7 V9"/><path d="M8 10 L5 8 L3 8"/><path d="M8 13 L3 13"/><path d="M8 16 L5 18 L3 18"/><path d="M10 6 L8 3"/><path d="M16 10 L19 8 L21 8"/><path d="M16 13 L21 13"/><path d="M16 16 L19 18 L21 18"/><path d="M14 6 L16 3"/><path d="M12 10 L12 17"/></svg>
+  <span class="rec" id="recDot"></span>
+</button>
+
+<main class="panel" id="panel" hidden>
+  <header class="bar">
+    <div class="brand"><span class="eyebrow">SC BUG OVERLAY <span id="appVersion"></span></span><span class="title" id="panelTitle">Incident report</span></div>
+    <div class="bar-actions"><button class="icon" id="btnMenu" title="Menu — recording, help, Quit" aria-label="Open menu">⋯</button><button class="icon" id="btnClose" title="Discard and collapse" aria-label="Discard and collapse">✕</button></div>
+  </header>
+
+  <div class="scroll" id="captureForm">
+    <div class="evidence">
+      <div class="thumb" id="thumbBox"><img id="thumb" alt="Screenshot preview"><span id="noThumb">No screenshot</span></div>
+      <div class="ev-list">
+        <div class="ev"><i class="ok" id="shotDot"></i><span id="shotTxt">Screenshot</span></div>
+        <div class="ev"><i id="clipDot"></i><span id="clipTxt">Clip: building…</span></div>
+        <div class="ev"><i id="buildDot"></i><span id="buildTxt">Build: looking…</span></div>
+        <div class="ev faint" id="clipNote">Video covers the minute before capture.</div>
+      </div>
+    </div>
+
+    <label>Save under issue<select id="fIssue"><option value="">New issue</option></select></label>
+    <label>Title
+      <input type="text" id="fTitle" maxlength="120" placeholder="e.g. Elevator door never opens">
+    </label>
+    <label>What happened
+      <textarea id="fDesc" rows="3" maxlength="600" placeholder="One or two sentences."></textarea>
+    </label>
+    <label class="context-label">Where / context <span class="faint">(optional)</span><input id="fContext" type="text" maxlength="300" placeholder="location, ship, activity, etc."></label>
+    <div class="save-location">
+      <button type="button" id="chooseFolder" class="link"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18V5h6l2 3h10v3M3 19l3-8h16l-3 8z"/></svg> Choose report folder…</button>
+      <button type="button" id="openFolder" class="link">Open folder</button>
+      <small id="folderPath" aria-live="polite"></small>
+    </div>
+
+    <button class="link" id="btnMore" aria-expanded="false">▸ More details the Issue Council asks for</button>
+    <div class="more" id="more" hidden>
+      <label>Category / area<input type="text" id="fCat" placeholder="e.g. Ships, UI, Missions"></label>
+      <label>Game build version <span class="faint">(filled in from the game)</span><input type="text" id="fBuild" placeholder="Not found: type it from the game's main menu"></label>
+      <label>Steps to reproduce<textarea id="fSteps" rows="3"></textarea></label>
+      <label>Expected result<input type="text" id="fExpected"></label>
+      <label>Workaround<input type="text" id="fWork"></label>
+      <label>How often (1 rare – 5 every time)
+        <select id="fFreq"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+      </label>
+    </div>
+
+    <label class="check"><input type="checkbox" id="fDx" checked><span>Also save system specs (DXDiag) for the report</span></label>
+    <div class="msg" id="msg" hidden></div>
+  </div>
+
+  <footer id="captureFooter">
+    <button class="primary" id="btnSave">Save incident</button>
+    <button class="secondary" id="btnCouncil">Save &amp; prepare for Issue Council</button>
+    <div class="faint small">Saved locally with your evidence. You review and submit to Issue Council yourself.</div>
+  </footer>
+  <div class="scroll" id="library" hidden>
+    <p class="faint">Choose an issue, then select incidents that help explain it.</p>
+    <label>Issue<select id="libraryIssue"></select></label>
+    <button type="button" class="link" id="openLibraryFolder">Open issue folder in Explorer</button>
+    <p class="faint small">Latest three incidents selected by default. Include different builds or reproduction steps where useful.</p>
+    <div id="incidentList"></div>
+    <p class="faint small">25 MB per file. Images and text/log files supported. File-count and total-size limits not stated by the site. Videos stay local; the site accepts YouTube/Vimeo links.</p>
+    <button class="primary" id="btnPrepare">Prepare &amp; open Issue Council</button>
+    <div class="msg" id="libraryMsg" hidden></div>
+    <div id="prepared" hidden>
+      <h3>Ready to review</h3><p id="packInfo"></p><ul id="packFiles"></ul><p id="packNotes"></p>
+      <p class="faint small">Upload incident-summary.txt first, then the matching evidence. Review the files before sharing. report.json is local helper data, not an attachment.</p>
+      <button class="secondary" id="btnOpenPack">Open upload folder</button>
+      <button class="primary" id="btnOpenCouncil">Open Issue Council</button>
+      <p class="faint small">Search for the issue and contribute to it if it already exists. These incidents are observations from you, not separate community confirmations.</p>
+    </div>
+  </div>
+</main>
+
+<script src="renderer.js"></script>
+</body>
+</html>

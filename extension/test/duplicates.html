@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Duplicates + settings test</title>
+<style>body{font:14px sans-serif;padding:16px}.card{border:1px solid #888;padding:10px;margin:8px 0}</style>
+<h3>What's your issue?</h3>
+<label>Issue title <input id="t"></label>
+<div class="card">Possible duplicates: ... <button type="button" id="all">VIEW ALL DUPLICATES</button> <button type="button" id="checked">I CHECKED THESE ISSUES</button></div>
+<div class="card">Your device <button type="button" id="edit">EDIT</button> <button type="button" id="add">ADD A NEW DEVICE</button> <button type="button" id="del">DELETE</button></div>
+<div class="card">Settings <button type="button" id="edit2">EDIT</button> <button type="button" id="settings">THESE ARE MY SETTINGS</button></div>
+<script>
+ window.log = [];
+ for (const id of ['all','checked','edit','add','del','edit2','settings']) document.getElementById(id).onclick = () => window.log.push(id + ' clicked');
+</script>

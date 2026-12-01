@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>Issue Council version regression</title>
+<style>body{font:14px sans-serif;padding:16px}.c-select__trigger{border:1px solid #567;padding:14px;margin:10px;width:420px}.disabled{opacity:.5;pointer-events:none}.c-select-option{padding:8px;cursor:pointer}</style>
+<!-- Live DOM structure inspected 2026-11-03: persistent labels, portal, misleading outer select substring. -->
+<div class="c-issue-form-group__version-selection c-issue-form-group">
+<h2>What's your game version?</h2><p>Select the version where you experienced this issue.</p>
+<div id="env"></div><div id="ver" class="disabled"></div>
+<button id="mine" disabled>This is my version</button></div><div id="portal"></div>
+<script>
+window.log = [];
+const $ = id => document.getElementById(id);
+function render(id, label, value = '') {
+  $(id).innerHTML = `<div class="c-dropdown__trigger-wrapper"><div class="c-select-trigger__wrapper"><div class="c-select__trigger c-select-trigger" role="listbox"><div class="c-select-trigger__body"><div class="c-select-trigger__body-title"><span class="c-select-trigger__label">${label}</span></div>${value ? `<div class="c-select-trigger__body-content"><span class="c-select-trigger__content">${value}</span></div>` : ''}</div><div class="c-select-trigger__arrow"><span>⌄</span></div></div></div></div>`;
+  $(id).querySelector('.c-select__trigger').onclick = e => {
+    const trigger = e.currentTarget;
+    if ($(id).classList.contains('disabled')) return;
+    if (trigger.classList.contains('c-select-trigger--is-active')) { trigger.classList.remove('c-select-trigger--is-active'); $('portal').innerHTML=''; return; }
+    trigger.classList.add('c-select-trigger--is-active');
+    const items = id === 'env' ? ['LIVE 4.10.2', 'PTU 4.10.3'] : ['4.10.2-live.12881860', '4.10.2-live.12913470 (Current version)'];
+    $('portal').innerHTML = '<ul class="c-dropdown-list c-dropdown-list--selectable">' + items.map(t=>`<li class="c-select-option" role="option" aria-labelledby="${t}"><div class="c-select-option__body"><span class="c-select-option__label">${t}</span></div></li>`).join('') + '</ul>';
+    $('portal').querySelectorAll('li').forEach(li=>li.onclick=()=>{
+      window.log.push(id+' '+li.textContent); render(id,label,li.textContent); $('portal').innerHTML='';
+      if(id==='env') $('ver').classList.remove('disabled'); else $('mine').disabled=false;
+    });
+  };
+}
+render('env','Game environment'); render('ver','Game version');
+$('mine').onclick=()=>window.log.push('MINE clicked');
+</script>

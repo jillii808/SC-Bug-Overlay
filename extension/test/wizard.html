@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><title>Wizard test</title>
+<style>
+ body{font:14px sans-serif;padding:16px;max-width:640px}.lbl{margin-top:10px;font-weight:600}
+ .dd{position:relative;display:inline-block}.dd .menu{display:none;border:1px solid #888;background:#fff;position:absolute;z-index:5;min-width:180px}
+ .dd.open .menu{display:block}.menu li{list-style:none;padding:4px 8px;cursor:pointer}
+ .chips button{margin-right:4px;padding:4px 10px}.step{border:1px solid #ccc;padding:12px;margin:12px 0}
+</style>
+<h3>Mock wizard</h3>
+<button id="nav-signin">Sign in</button>
+<div id="step1" class="step">
+  <div class="lbl">Title</div><input id="t">
+  <div class="lbl">Category</div>
+  <div class="dd" id="dd"><button type="button" id="ddBtn" role="combobox" aria-haspopup="listbox">Select category</button>
+    <ul class="menu" role="listbox"><li role="option">Gameplay</li><li role="option">Ships &amp; Vehicles</li><li role="option">User Interface</li></ul></div>
+  <div class="lbl">Platform</div>
+  <div class="chips"><button type="button">PC</button><button type="button">Console</button></div>
+  <p><button type="button" id="cancel">Cancel</button> <button type="button" id="next">Next</button></p>
+</div>
+<div id="step2" class="step" hidden>
+  <div class="lbl">Steps to reproduce</div><textarea id="s"></textarea>
+  <div class="lbl">How often does it happen?</div>
+  <div class="chips" id="freq"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button></div>
+  <div class="lbl">Evidence</div><input type="file" id="fi" multiple>
+  <p><button type="button" id="create">Create issue</button></p>
+</div>
+<script>
+ window.log = [];
+ const $ = (id) => document.getElementById(id);
+ // custom dropdown: opens on mousedown/click, picks on click
+ $('ddBtn').addEventListener('click', () => $('dd').classList.toggle('open'));
+ document.querySelectorAll('.menu li').forEach((li) => li.addEventListener('click', () => { $('ddBtn').textContent = li.textContent; $('dd').classList.remove('open'); window.log.push('category=' + li.textContent); }));
+ document.querySelectorAll('.chips button').forEach((b) => b.addEventListener('click', () => { document.querySelectorAll('.chips button').forEach((x) => x.dataset.on = ''); b.dataset.on = '1'; window.log.push('chip=' + b.textContent); }));
+ $('next').addEventListener('click', () => { window.log.push('NEXT clicked'); $('step1').hidden = true; $('step2').hidden = false; });
+ $('create').addEventListener('click', () => { window.log.push('CREATE clicked'); window.submitted = true; });
+ $('cancel').addEventListener('click', () => { window.log.push('CANCEL clicked'); });
+ $('nav-signin').addEventListener('click', () => { window.log.push('SIGNIN clicked'); });
+</script>

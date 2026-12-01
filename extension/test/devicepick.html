@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>Device pick test</title>
+<style>body{font:14px sans-serif;padding:16px}.card{border:1px solid #888;padding:10px;margin:8px 0}</style>
+<h3>What's your device?</h3>
+<div id="cards"></div>
+<p><button type="button" id="add">ADD A NEW DEVICE</button> <button type="button" id="mine">THIS IS MY DEVICE</button></p>
+<script>
+ window.log = [];
+ const two = new URLSearchParams(location.search).get('two') === '1';
+ document.getElementById('cards').innerHTML = `<div class="card">Test PC <button type="button" id="edit">EDIT</button></div>` +
+   (two ? `<div class="card">Other PC <button type="button" id="mine2">THIS IS MY DEVICE</button></div>` : '');
+ const $ = (id) => document.getElementById(id);
+ $('add').onclick = () => window.log.push('ADD clicked');
+ $('edit').onclick = () => window.log.push('EDIT clicked');
+ $('mine').onclick = () => window.log.push('MINE clicked');
+ if ($('mine2')) $('mine2').onclick = () => window.log.push('MINE2 clicked');
+</script>

@@ -1,0 +1,39 @@
+SC BUG OVERLAY 1.1 — QUICK START
+
+Launch SC Bug Overlay from the Start menu or desktop shortcut.
+At first launch, choose whether to enable the rolling screen recording.
+F6 or click the floating bug: capture a screenshot, recent video, and Game.log.
+Shift+F6: quick save without filling in a form.
+Right-click the floating button or tray icon for Pause, display selection, and Quit.
+The form's ... button opens the same menu. X collapses the form; it does not quit.
+
+DOCUMENT AN INCIDENT
+Write a title and description. Choose an existing issue to group repeat incidents.
+Use Choose report folder to pick a location, and Open folder to view it.
+Game build and last-observed server/shard are extracted when available.
+The log's timestamps and disconnect evidence distinguish older server observations.
+
+SHARE EVIDENCE
+Save & Prepare for Issue Council prepares the new incident and opens the browser.
+Use the incident library when you want to combine several saved occurrences.
+Prepare & open Issue Council opens the browser with the selected evidence ready. Search for an
+existing issue first. Review duplicates and submit manually. Opening Add evidence automatically adds supported prepared files to the upload control; check the results and choose Save evidence yourself.
+Video clips stay local; use a YouTube/Vimeo link if you want to share them.
+
+OPTIONAL BROWSER FILLER
+The app works without the browser extension. To enable form filling:
+1. In the app menu, select Optional browser extension folder.
+2. Open your browser's extensions page (Brave, Chrome, or Edge).
+3. Enable Developer mode, choose Load unpacked, select that extension folder.
+Prepare an evidence pack before filling. Review all fields before submitting.
+Browser extension installation requires this manual step; it is not store-published.
+
+SETTINGS AND REPORTS
+The menu can set your StarCitizen game folder and the display to record.
+Reports default to Documents\SC Bug Reports (possibly OneDrive Documents).
+Your existing settings and chosen report folders are retained.
+Uninstall through Windows Installed apps; saved reports are kept.
+Setup detects the older development overlay and offers to close it before installing.
+The app displays its version in the form header and menu.
+
+Community-made tool. Not affiliated with or endorsed by Cloud Imperium Games.

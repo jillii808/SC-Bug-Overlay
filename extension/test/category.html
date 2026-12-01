@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Category regression</title>
+<button id="oldNext">Next</button>
+<section class="c-issue-form-group"><h2>Issue category</h2><p>Select a category for your issue.</p>
+<ul class="c-chip-list"><li role="button" class="c-chip">Freight Elevators</li><li role="button" class="c-chip">Transport</li><li role="button" class="c-chip">Inventory</li></ul>
+<button id="categoryNext" disabled>Next</button></section>
+<button id="submit">Submit</button><div id="result"></div>
+<script>
+window.log=[];
+document.querySelectorAll('.c-chip').forEach(el=>el.onclick=()=>{log.push(el.textContent);document.querySelector('#categoryNext').disabled=false;});
+document.querySelector('#oldNext').onclick=()=>log.push('WRONG NEXT');
+document.querySelector('#categoryNext').onclick=()=>{log.push('CATEGORY NEXT');document.querySelector('#result').textContent='Category accepted';};
+document.querySelector('#submit').onclick=()=>{window.submitted=true;};
+</script>

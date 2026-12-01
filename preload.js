@@ -1,0 +1,20 @@
+const { contextBridge, ipcRenderer } = require('electron');
+contextBridge.exposeInMainWorld('bug', {
+  capture: () => ipcRenderer.invoke('capture'),
+  save: (fields) => ipcRenderer.invoke('save-report', fields),
+  listIssues: () => ipcRenderer.invoke('list-issues'),
+  reportFolder: id => ipcRenderer.invoke('report-folder',id),
+  chooseReportFolder: id => ipcRenderer.invoke('choose-report-folder',id),
+  openReportFolder: id => ipcRenderer.invoke('open-report-folder',id),
+  listIncidents: (id) => ipcRenderer.invoke('list-incidents', id),
+  prepareEvidence: (request) => ipcRenderer.invoke('prepare-evidence', request),
+  openPrepared: (where) => ipcRenderer.invoke('open-prepared', where),
+  discard: () => ipcRenderer.send('discard'),
+  menu: () => ipcRenderer.send('menu'),
+  getPos: () => ipcRenderer.invoke('get-pos'),
+  moveTo: (x, y) => ipcRenderer.send('move-to', x, y),
+  moved: () => ipcRenderer.send('moved'),
+  hotkey: () => ipcRenderer.invoke('hotkey'),
+  openIssueCouncil: () => ipcRenderer.send('open-issue-council'),
+  on: (channel, cb) => ipcRenderer.on(channel, (_e, data) => cb(data)),
+});

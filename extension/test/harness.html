@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><title>Filler test</title>
+<style>body{font:14px sans-serif;padding:16px;max-width:620px}fieldset{margin:12px 0}label{display:block;margin:6px 0}</style>
+<h3>Mock report form (variant <span id="vn"></span>)</h3>
+<input id="siteSearch" placeholder="Search issues…"> <input type="password" id="pw" placeholder="Password">
+<form id="f"></form>
+<script>
+const v = new URLSearchParams(location.search).get('v') || '1';
+document.getElementById('vn').textContent = v;
+const F = document.getElementById('f');
+const variants = {
+ // 1: classic label-for, select, one multi file input
+ 1: `<label for="t">Title</label><input id="t" name="issue_title">
+     <label for="s">Steps to reproduce</label><textarea id="s"></textarea>
+     <label for="a">Actual result</label><textarea id="a"></textarea>
+     <label for="e">Expected result</label><input id="e">
+     <label for="w">Workaround</label><input id="w">
+     <label for="b">Game build version</label><input id="b">
+     <label for="c">Category</label><select id="c"><option value="">Choose…</option><option>Gameplay</option><option>Ships &amp; Vehicles</option><option>User Interface</option></select>
+     <label for="p">Platform</label><select id="p"><option value="">Choose…</option><option>Console</option><option>PC</option></select>
+     <label for="fq">Technical repro (how often, 1-5)</label><select id="fq"><option value="">—</option><option>1 - rarely</option><option>2</option><option>3</option><option>4</option><option>5 - always</option></select>
+     <label for="fi">Evidence</label><input type="file" id="fi" multiple accept="image/*,video/*">`,
+ // 2: div-wrapped fields with label text as separate elements, contenteditable, radios, two typed file inputs
+ 2: `<div><div class="lbl">Title</div><div><input id="t"></div></div>
+     <div><div class="lbl">What happened (actual result)</div><div id="a" contenteditable="true" style="border:1px solid #888;min-height:40px"></div></div>
+     <div><div class="lbl">Steps to reproduce</div><div><textarea id="s"></textarea></div></div>
+     <div><div class="lbl">Expected result</div><div><input id="e"></div></div>
+     <div><div class="lbl">Build version</div><div><input id="b"></div></div>
+     <fieldset><legend>Frequency</legend>
+       <label><input type="radio" name="fq" value="1">1</label><label><input type="radio" name="fq" value="2">2</label><label><input type="radio" name="fq" value="3">3</label>
+       <label><input type="radio" name="fq" value="4">4</label><label><input type="radio" name="fq" value="5">5</label></fieldset>
+     <div><div class="lbl">Screenshot</div><input type="file" id="fi1" accept="image/*"></div>
+     <div><div class="lbl">Video</div><input type="file" id="fi2" accept="video/*"></div>`,
+ // 3: placeholders only, user already typed in Title
+ 3: `<input id="t" placeholder="Issue title" value="My own title">
+     <textarea id="a" placeholder="Describe what happened"></textarea>
+     <textarea id="s" placeholder="Steps to reproduce"></textarea>
+     <input id="b" placeholder="Build version">
+     <select id="c"><option value="">Category</option><option>Gameplay</option><option>Ships &amp; Vehicles</option></select>`,
+};
+F.innerHTML = variants[v];
+// simulate a controlled (React-style) input: state only updates from real input events
+window.state = {};
+F.addEventListener('input', (e) => { window.state[e.target.id || e.target.name] = e.target.value ?? e.target.textContent; });
+F.addEventListener('change', (e) => { window.state['change:' + (e.target.id || e.target.name)] = true; });
+</script>
