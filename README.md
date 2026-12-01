@@ -6,6 +6,8 @@ A Windows companion for collecting Star Citizen bug reports: capture a screensho
 
 ## Download and install
 
+**[Download the Windows installer](https://github.com/jillii808/SC-Bug-Overlay/releases/download/v1.1.11/SC-Bug-Overlay-Setup-1.1.11.exe)** · [Release notes and other downloads](https://github.com/jillii808/SC-Bug-Overlay/releases/tag/v1.1.11) · [Report a bug](https://github.com/jillii808/SC-Bug-Overlay/issues/new?template=bug_report.md)
+
 Open this repository's **Releases**, choose the newest testing release, and download **SC-Bug-Overlay-Setup-1.1.11.exe**. Run that one installer, then launch SC Bug Overlay from the Start menu. The installer is unsigned, so Windows may show an unknown-publisher warning. Do not disable Windows security protections.
 
 1. Choose whether to enable recording at first launch. Recording captures the selected display, including other apps, without audio.
