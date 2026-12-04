@@ -1,10 +1,20 @@
+<p align="center"><img src="docs/icon.png" alt="SC Bug Overlay icon" width="128"></p>
+
 # SC Bug Overlay
 
 A Windows companion for collecting Star Citizen bug reports: capture a screenshot, the previous minute of screen video, and Game.log; group repeated incidents; then prepare evidence for the Issue Council.
 
 **Early user-testing release.** Windows x64 only. Community-made; not affiliated with or endorsed by Cloud Imperium Games.
 
-## Download and install
+## Quick install (3 steps)
+
+1. Go to the [**latest release**](https://github.com/jillii808/SC-Bug-Overlay/releases/latest) and scroll down to **Assets**.
+2. Download **SC-Bug-Overlay-Setup-*.exe** and run it. If Windows warns the app is unsigned, click **More info** then **Run anyway**.
+3. Launch **SC Bug Overlay** from the Start menu, set your StarCitizen folder, and press **F6** in game to capture a bug.
+
+Do **not** download "Source code (zip)" or "Source code (tar.gz)"; those are not the app. The Chrome extension is optional and included in the installer (see below).
+
+## Download and install (details)
 
 **[Download the Windows installer](https://github.com/jillii808/SC-Bug-Overlay/releases/download/v1.1.11/SC-Bug-Overlay-Setup-1.1.11.exe)** · [Release notes and other downloads](https://github.com/jillii808/SC-Bug-Overlay/releases/tag/v1.1.11) · [Report a bug](https://github.com/jillii808/SC-Bug-Overlay/issues/new?template=bug_report.md)
 
