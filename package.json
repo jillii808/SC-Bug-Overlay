@@ -1,90 +1,92 @@
 {
-  "name": "sc-bug-overlay",
-  "version": "1.1.11",
-  "description": "Capture and organize Star Citizen bug evidence",
-  "main": "main.js",
-  "scripts": {
-    "start": "electron .",
-    "selftest": "node selftest.js",
-    "dist": "electron-builder --win nsis --x64 --publish never"
-  },
-  "keywords": [],
-  "type": "commonjs",
-  "dependencies": {
-    "ffmpeg-static": "^5.3.0"
-  },
-  "allowScripts": {
-    "electron@45.2.1": true,
-    "ffmpeg-static@5.3.0": true
-  },
-  "productName": "SC Bug Overlay",
-  "author": "SC Bug Overlay contributors",
-  "devDependencies": {
-    "electron": "^45.2.1",
-    "electron-builder": "^26.18.0"
-  },
-  "build": {
-    "appId": "community.scbugoverlay.desktop",
-    "productName": "SC Bug Overlay",
-    "directories": {
-      "output": "dist",
-      "buildResources": "build"
-    },
-    "files": [
-      "main.js",
-      "preload.js",
-      "renderer.js",
-      "index.html",
-      "styles.css",
-      "recorder.js",
-      "bridge.js",
-      "incidents.js",
-      "game-server.js",
-      "QUICK-START.txt",
-      "build/icon.ico",
-      "package.json"
-    ],
-    "extraResources": [
-      {
-        "from": "extension",
-        "to": "extension",
-        "filter": [
-          "**/*",
-          "!test/**/*"
-        ]
-      },
-      {
-        "from": "QUICK-START.txt",
-        "to": "QUICK-START.txt"
-      }
-    ],
-    "asarUnpack": [
-      "node_modules/ffmpeg-static/**"
-    ],
-    "win": {
-      "target": [
-        {
-          "target": "nsis",
-          "arch": [
-            "x64"
-          ]
-        }
-      ],
-      "icon": "build/icon.ico"
-    },
-    "nsis": {
-      "oneClick": false,
-      "perMachine": false,
-      "allowElevation": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "shortcutName": "SC Bug Overlay",
-      "deleteAppDataOnUninstall": false,
-      "runAfterFinish": true,
-      "artifactName": "SC-Bug-Overlay-Setup-${version}.${ext}",
-      "installerSidebar": "build/installerSidebar.bmp",
-      "include": "build/installer.nsh"
-    }
-  }
+    "name":  "sc-bug-overlay",
+    "version":  "1.1.11",
+    "description":  "Capture and organize Star Citizen bug evidence",
+    "main":  "main.js",
+    "scripts":  {
+                    "start":  "electron .",
+                    "selftest":  "node selftest.js",
+                    "dist":  "electron-builder --win nsis --x64 --publish never"
+                },
+    "keywords":  [
+
+                 ],
+    "type":  "commonjs",
+    "dependencies":  {
+                         "ffmpeg-static":  "^5.3.0"
+                     },
+    "allowScripts":  {
+                         "electron@45.2.1":  true,
+                         "ffmpeg-static@5.3.0":  true
+                     },
+    "productName":  "SC Bug Overlay",
+    "author":  "SC Bug Overlay contributors",
+    "devDependencies":  {
+                            "electron":  "45.2.1",
+                            "electron-builder":  "^26.18.0"
+                        },
+    "build":  {
+                  "appId":  "community.scbugoverlay.desktop",
+                  "productName":  "SC Bug Overlay",
+                  "directories":  {
+                                      "output":  "dist",
+                                      "buildResources":  "build"
+                                  },
+                  "files":  [
+                                "main.js",
+                                "preload.js",
+                                "renderer.js",
+                                "index.html",
+                                "styles.css",
+                                "recorder.js",
+                                "bridge.js",
+                                "incidents.js",
+                                "game-server.js",
+                                "QUICK-START.txt",
+                                "build/icon.ico",
+                                "package.json"
+                            ],
+                  "extraResources":  [
+                                         {
+                                             "from":  "extension",
+                                             "to":  "extension",
+                                             "filter":  [
+                                                            "**/*",
+                                                            "!test/**/*"
+                                                        ]
+                                         },
+                                         {
+                                             "from":  "QUICK-START.txt",
+                                             "to":  "QUICK-START.txt"
+                                         }
+                                     ],
+                  "asarUnpack":  [
+                                     "node_modules/ffmpeg-static/**"
+                                 ],
+                  "win":  {
+                              "target":  [
+                                             {
+                                                 "target":  "nsis",
+                                                 "arch":  [
+                                                              "x64"
+                                                          ]
+                                             }
+                                         ],
+                              "icon":  "build/icon.ico"
+                          },
+                  "nsis":  {
+                               "oneClick":  false,
+                               "perMachine":  false,
+                               "allowElevation":  false,
+                               "allowToChangeInstallationDirectory":  true,
+                               "createDesktopShortcut":  true,
+                               "createStartMenuShortcut":  true,
+                               "shortcutName":  "SC Bug Overlay",
+                               "deleteAppDataOnUninstall":  false,
+                               "runAfterFinish":  true,
+                               "artifactName":  "SC-Bug-Overlay-Setup-${version}.${ext}",
+                               "installerSidebar":  "build/installerSidebar.bmp",
+                               "include":  "build/installer.nsh"
+                           }
+              }
 }
