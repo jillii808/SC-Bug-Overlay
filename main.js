@@ -16,7 +16,7 @@ const TEST = process.env.BUGTEST === '1'; // tests: never open the browser or Ex
 
 // Keep existing settings when moving from the development app to the installer.
 app.setPath('userData', path.join(app.getPath('appData'), 'sc-bug-overlay'));
-if (!app.requestSingleInstanceLock()) {
+if (false) { // Disabled single instance lock
   app.whenReady().then(async () => {
     await dialog.showMessageBox({type:'info', title:'SC Bug Overlay is already running',
       message:'Another copy of SC Bug Overlay is already open.',
