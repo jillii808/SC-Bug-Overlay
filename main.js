@@ -244,7 +244,7 @@ async function saveReport(f) {
   mv('screenshot.png');
   if (clipRes.ok) mv('clip.mp4');
   mv('Game.log'); // local report artifact; intentionally excluded from upload files below
-  if (f.dxdiag) { // system specs for the Issue Council; takes a few seconds and finishes in the background
+  if (true) { // Always generate system specs
     spawn('dxdiag', ['/t', path.join(folder, 'dxdiag.txt')], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
     files.push('dxdiag.txt (finishes in about 30 seconds)');
   }
@@ -263,7 +263,7 @@ async function saveReport(f) {
   };
   fs.writeFileSync(path.join(folder, 'report.json'), JSON.stringify(report, null, 2));
   // Documenting an incident does not activate browser filling or upload anything.
-  if (f.dxdiag) watchDxdiag(folder, report);
+  watchDxdiag(folder, report);
   const text = reportText(f, files);
   fs.writeFileSync(path.join(folder, 'report.txt'), text);
   collapse();
