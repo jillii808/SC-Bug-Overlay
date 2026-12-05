@@ -342,7 +342,7 @@ app.whenReady().then(async () => {
   const start = saved || { x: 12, y: Math.round(screen.getPrimaryDisplay().workArea.height * 0.7) };
   win = new BrowserWindow({
     width: COLLAPSED.w, height: COLLAPSED.h, x: start.x, y: start.y,
-    transparent: true, frame: false, resizable: true, hasShadow: false, minWidth: 320, minHeight: 450,, skipTaskbar: true, alwaysOnTop: true,
+    transparent: true, frame: false, resizable: true, hasShadow: false, minWidth: 320, minHeight: 450, skipTaskbar: true, alwaysOnTop: true,
     webPreferences: { preload: path.join(__dirname, 'preload.js') },
   });
   win.setAlwaysOnTop(true, 'screen-saver');
