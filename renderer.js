@@ -102,7 +102,7 @@ async function saveIncident(destination) {
   $('#btnSave').disabled = true; $('#btnCouncil').disabled=true; $('#btnSave').textContent = 'Saving…';
   const res = await window.bug.save({
     title, description, destination, issueId:$('#fIssue').value, context:$('#fContext').value.trim(), category: $('#fCat').value.trim(), build: $('#fBuild').value.trim(), steps: $('#fSteps').value.trim(),
-    expected: $('#fExpected').value.trim(), workaround: $('#fWork').value.trim(), frequency: $('#fFreq').value, dxdiag: $('#fDx').checked,
+    expected: $('#fExpected').value.trim(), workaround: $('#fWork').value.trim(), frequency: $('#fFreq').value, dxdiag: true,
   }).catch(e=>({ok:false,error:e.message}));
   if (!res.ok) { $('#btnSave').disabled = false; $('#btnCouncil').disabled=false; $('#btnSave').textContent = 'Save incident'; return setMsg('Could not save: ' + res.error); }
   remember.forEach((id) => { try { localStorage.setItem(id, $('#' + id).value.trim()); } catch {} });
