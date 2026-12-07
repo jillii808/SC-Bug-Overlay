@@ -85,8 +85,7 @@
                                "deleteAppDataOnUninstall":  false,
                                "runAfterFinish":  true,
                                "artifactName":  "SC-Bug-Overlay-Setup-${version}.${ext}",
-                               "installerSidebar":  "build/installerSidebar.bmp",
-                               "include":  "build/installer.nsh"
+                               "installerSidebar":  "build/installerSidebar.bmp"
                            }
               }
 }
