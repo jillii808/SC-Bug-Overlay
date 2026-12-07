@@ -157,7 +157,7 @@ async function startCapture(opts = {}) {
   clip.done.then((r) => send('clip-status', r));
   if (opts.quick) { // one-key mode: save clip + screenshot right away, no form
     win.showInactive();
-    const res = await saveReport({ title: `Quick capture ${stamp()}`, description: 'Quick capture (no description).', build: build ? build.text : '', dxdiag: false, quick: true });
+    const res = await saveReport({ title: `Quick capture ${stamp()}`, description: 'Quick capture (no description).', build: build ? build.text : '', dxdiag: true, quick: true });
     send('quick-done', res);
     return res;
   }
@@ -244,7 +244,7 @@ async function saveReport(f) {
   mv('screenshot.png');
   if (clipRes.ok) mv('clip.mp4');
   mv('Game.log'); // local report artifact; intentionally excluded from upload files below
-  if (true) { // Always generate system specs
+  { // Always save system specs for the Issue Council; takes a few seconds and finishes in the background
     spawn('dxdiag', ['/t', path.join(folder, 'dxdiag.txt')], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
     files.push('dxdiag.txt (finishes in about 30 seconds)');
   }
@@ -255,7 +255,7 @@ async function saveReport(f) {
     title: f.title, description: f.description, category: f.category || '', platform: 'PC',
     build: f.build || '', buildDetails: pending.build && f.build === pending.build.text ? pending.build.detail : '',
     steps: f.steps || '', expected: f.expected || '', workaround: f.workaround || '', frequency: f.frequency || '',
-    files: attach, rev: 1, dxdiagPending: !!f.dxdiag,
+    files: attach, rev: 1, dxdiagPending: true,
     gameLog: files.includes('Game.log') ? 'Game.log' : null,
     gameLogError: pending.gameLog?.error || '',
     server: pending.gameLog?.server || null,
@@ -381,7 +381,8 @@ app.whenReady().then(async () => {
     else if(where==='council') await openPreparedCouncil();
     return {ok:true};
   });
-  ipcMain.on('discard', collapse);
+  ipcMain.on('collapse', collapse);
+  ipcMain.on('discard', () => { if (pending) { win.webContents.send('confirm-discard'); } else { collapse(); } });
   ipcMain.on('menu', () => contextMenu().popup({ window: win }));
   ipcMain.handle('get-pos', () => win.getPosition());
   ipcMain.on('move-to', (_e, x, y) => { if (!expanded) win.setPosition(Math.round(x), Math.round(y)); });
