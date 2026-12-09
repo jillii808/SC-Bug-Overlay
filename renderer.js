@@ -70,7 +70,7 @@ window.bug.on('captured', async ({ thumb, shot, build }) => {
   $('#thumb').src = thumb || ''; $('#thumb').hidden = !thumb; $('#noThumb').hidden = !!thumb;
   $('#shotDot').className = shot ? 'ok' : 'bad'; $('#shotTxt').textContent = shot ? 'Screenshot captured' : 'Screenshot failed';
   $('#clipDot').className = ''; $('#clipTxt').textContent = 'Clip: building…';
-  $('#btnSave').disabled = false; $('#btnCouncil').disabled=false; $('#btnSave').textContent = 'Save incident';
+  $('#btnSave').disabled = false; $('#btnCouncil').disabled=false; $('#btnSave').textContent = 'Save incident locally';
   show(true);
   $('#fTitle').focus();
 });
@@ -104,7 +104,7 @@ async function saveIncident(destination) {
     title, description, destination, issueId:$('#fIssue').value, context:$('#fContext').value.trim(), category: $('#fCat').value.trim(), build: $('#fBuild').value.trim(), steps: $('#fSteps').value.trim(),
     expected: $('#fExpected').value.trim(), workaround: $('#fWork').value.trim(), frequency: $('#fFreq').value, dxdiag: true,
   }).catch(e=>({ok:false,error:e.message}));
-  if (!res.ok) { $('#btnSave').disabled = false; $('#btnCouncil').disabled=false; $('#btnSave').textContent = 'Save incident'; return setMsg('Could not save: ' + res.error); }
+  if (!res.ok) { $('#btnSave').disabled = false; $('#btnCouncil').disabled=false; $('#btnSave').textContent = 'Save incident locally'; return setMsg('Could not save: ' + res.error); }
   remember.forEach((id) => { try { localStorage.setItem(id, $('#' + id).value.trim()); } catch {} });
   try { if (!$('#buildTxt').textContent.startsWith('Build: ')) localStorage.setItem('fBuild', $('#fBuild').value.trim()); } catch {}
   fab.classList.add('done'); setTimeout(() => fab.classList.remove('done'), 2500);
