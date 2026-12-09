@@ -92,7 +92,7 @@ $('#btnMore').onclick = () => {
   $('#btnMore').setAttribute('aria-expanded', String(open));
 };
 $('#btnMenu').onclick = () => window.bug.menu();
-$('#btnClose').onclick = () => window.bug.discard();
+$('#btnClose').onclick = () => window.bug.collapse();
 window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#panel').hidden) window.bug.discard(); });
 
 async function saveIncident(destination) {
